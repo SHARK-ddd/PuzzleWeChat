@@ -1,0 +1,43 @@
+<!-- login.wxml -->
+<view class="login-container">
+  <view class="login-form">
+    <text class="title">拼图游戏</text>
+    <text class="subtitle">请先登录</text>
+    <form bindsubmit="handleLogin">
+      <view class="form-group">
+        <text class="label">学工号:</text>
+        <input 
+          type="text" 
+          name="studentId" 
+          placeholder="请输入学工号" 
+          bindinput="onInputChange" 
+          data-field="studentId"
+        />
+      </view>
+      <view class="form-group">
+        <text class="label">姓名:</text>
+        <input 
+          type="text" 
+          name="name" 
+          placeholder="请输入姓名" 
+          bindinput="onInputChange" 
+          data-field="name"
+        />
+      </view>
+      <button 
+        type="primary" 
+        form-type="submit"
+        id="login-btn"
+      >
+        登录
+      </button>
+      <button 
+        type="default" 
+        bindtap="testSupabaseConfig"
+        id="test-supabase-btn"
+      >
+        {{testButtonText}}
+      </button>
+    </form>
+  </view>
+</view>

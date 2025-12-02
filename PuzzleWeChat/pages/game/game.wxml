@@ -1,0 +1,39 @@
+<!-- game.wxml - 华容道游戏界面 -->
+<view class="container" id="game-container">
+  <text class="title">拼图游戏</text>
+  <view class="user-info">
+    <text id="user-name">欢迎，{{userInfo.name}} ({{userInfo.studentId}})</text>
+  </view>
+  <view class="game-info">
+    <text class="moves">移动次数: <text id="moves">{{moves}}</text></text>
+    <button 
+      type="default" 
+      bindtap="resetGame"
+      id="reset-btn"
+    >
+      重新开始
+    </button>
+  </view>
+  <!-- 华容道九宫格容器，确保等高等宽 -->
+  <view 
+    class="puzzle-container" 
+    id="puzzle-container"
+    style="width: {{containerSize}}px; height: {{containerSize}}px;"
+  >
+    <!-- 华容道方块通过JavaScript动态生成 -->
+    <view 
+      wx:for="{{pieces}}" 
+      wx:key="index"
+      class="puzzle-piece {{item.isEmpty ? 'empty' : ''}}"
+      data-index="{{index}}"
+      bindtap="handlePieceClick"
+      style="width: {{pieceSize}}px; height: {{pieceSize}}px; background-image: {{item.isEmpty ? 'none' : 'url(./images/小猫.png)'}}; background-size: {{containerSize}}px {{containerSize}}px; background-position: {{item.offsetX}}px {{item.offsetY}}px; background-repeat: no-repeat;"
+      
+    ></view>
+  </view>
+  <!-- 原图参考区域 -->
+  <view class="original-image">
+    <text class="original-title">原图参考</text>
+    <image src="./images/小猫.png" alt="完整拼图参考图" class="original-img"></image>
+  </view>
+</view>

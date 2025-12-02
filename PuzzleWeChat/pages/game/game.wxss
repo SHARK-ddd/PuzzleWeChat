@@ -1,0 +1,138 @@
+/* 拼图游戏页面样式 */
+page {
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 外层容器 - 固定宽度居中布局 */
+.container {
+  width: 600rpx;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 标题样式 */
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+/* 欢迎语样式 */
+.user-info {
+  width: 100%;
+  text-align: center;
+  background-color: #E8F5E9;
+  color: #4CAF50;
+  font-size: 24rpx;
+  padding: 10rpx 0;
+  margin-bottom: 20rpx;
+}
+
+/* 游戏信息区域 - 移动次数和重置按钮 */
+.game-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+/* 移动次数样式 */
+.moves {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+/* 重置按钮样式 */
+#reset-btn {
+  background-color: #4CAF50;
+  color: white;
+  font-size: 24rpx;
+  padding: 12rpx 30rpx;
+  border: none;
+  border-radius: 0;
+}
+
+/* 拼图容器 - 固定宽高为450rpx的正方形，垂直居中（缩小至原来的75%） */
+.puzzle-container {
+  width: 450rpx;
+  height: 450rpx;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+  border: 1rpx solid #dddddd;
+  margin-bottom: 60rpx;
+}
+
+/* 拼图块样式 - 严格等宽高，1rpx边框 */
+.puzzle-piece {
+  border: 1rpx solid #dddddd;
+  box-sizing: border-box;
+  cursor: pointer;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+}
+
+/* 空白块样式 - 右下角纯黑背景 */
+.puzzle-piece.empty {
+  background-color: #000000;
+  background-image: none;
+  cursor: default;
+  border: none;
+}
+
+/* 原图参考区域 */
+.original-image {
+  width: 100%;
+  height: 400rpx;
+  text-align: center;
+  background-color: rgb(248, 243, 243);
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-top: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 原图标题样式 */
+.original-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+/* 原图图片样式 - 优化显示效果（缩小至原来的75%） */
+.original-img {
+  /* 设置最大宽度为父容器的100%，确保在小屏幕上也能完整显示 */
+  max-width: 100%;
+  /* 高度自适应，保持图片原始比例 */
+  height: 350rpx;
+  /* 固定宽度为210rpx（约等于75%的原始尺寸），确保显示大小统一 */
+  width: 600rpx;
+  /* 添加2rpx的浅灰色边框，增强图片的边界感 */
+  border: 2rpx solid #dddddd;
+  /* 保持图片比例并完全包含在元素内，防止图片变形 */
+  object-fit: contain;
+  /* 设置5rpx的圆角，使图片边角更加柔和 */
+  border-radius: 5rpx;
+  /* 添加轻微的阴影效果，增强图片的立体感 */
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+  /* 添加0.2秒的过渡动画，使交互效果更加平滑 */
+  transition: transform 0.2s ease;
+}
+
+/* 原图悬停效果 */
+.original-img:active {
+  transform: scale(1.05);
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼图游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div class="login-container" id="login-container">
+        <div class="login-form">
+            <h1>拼图游戏</h1>
+            <h2>请先登录</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="student-id">学工号:</label>
+                    <input type="text" id="student-id" name="studentId" required placeholder="请输入学工号">
+                </div>
+                <div class="form-group">
+                    <label for="name">姓名:</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入姓名">
+                </div>
+                <button type="submit" id="login-btn">登录</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div class="container" id="game-container" style="display: none;">
+        <h1>拼图游戏</h1>
+        <div class="user-info">
+            <span id="user-name"></span>
+        </div>
+        <div class="game-info">
+            <div class="moves">移动次数: <span id="moves">0</span></div>
+            <button id="reset-btn">重新开始</button>
+        </div>
+        <div class="puzzle-container" id="puzzle-container">
+            <!-- 拼图块将通过JavaScript动态生成 -->
+        </div>
+        <div class="original-image">
+            <h3>原图参考</h3>
+            <img src="picture.png" alt="原图" class="original-img">
+        </div>
+    </div>
+    
+    <!-- 引入 Supabase 客户端库 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
